@@ -6,16 +6,12 @@ namespace Soenneker.Utils.Cancellation;
 ///<inheritdoc cref="ICancellationUtil"/>
 public class CancellationUtil : ICancellationUtil
 {
-    private CancellationToken? _cancellationToken;
+    private CancellationToken _cancellationToken;
 
     public void Set(CancellationToken cancellationToken)
     {
         _cancellationToken = cancellationToken;
     }
 
-    public CancellationToken Get()
-    {
-        CancellationToken result = _cancellationToken.GetValueOrDefault();
-        return result;
-    }
+    public CancellationToken Get() => _cancellationToken;
 }
